@@ -45,13 +45,13 @@ class LocationCollectionTest extends TestCase
         $locationB3 = new FilesystemLocation($root . '/locationB', ['.ext3']);
 
         $this->assertCount(0, $locations);
-        $locations->add($locationA1);
+        $this->assertTrue($locations->add($locationA1));
         $this->assertCount(1, $locations);
-        $locations->add($locationA2);
+        $this->assertFalse($locations->add($locationA2));
         $this->assertCount(1, $locations);
-        $locations->add($locationA3);
+        $this->assertTrue($locations->add($locationA3));
         $this->assertCount(2, $locations);
-        $locations->add($locationA4);
+        $this->assertFalse($locations->add($locationA4));
         $this->assertCount(2, $locations);
         $locations->add($locationB1);
         $this->assertCount(3, $locations);
@@ -59,5 +59,6 @@ class LocationCollectionTest extends TestCase
         $this->assertCount(4, $locations);
         $locations->add($locationB3);
         $this->assertCount(5, $locations);
+        $this->assertSame([$locationA1, $locationA3, $locationB1, $locationB2, $locationB3], $locations->toArray());
     }
 }

@@ -25,6 +25,20 @@ The best way to use this component is through Composer:
 composer require brightnucleus/view
 ```
 
+Use Doctrine Collections 1.3 or later in the 1.x line, or 2.x. Version 3
+changes `add()` to return void. View returns `false` for duplicate locations.
+If your lock file selects 3.x, update both packages together. For View
+v0.5.1 on PHP 8.1 or later, use
+`composer update brightnucleus/view doctrine/collections --with 'doctrine/collections:^2'`.
+On PHP 8.0 use `^1.8` with a compatible Config version. Config v0.5.0
+loads on PHP 8.0, while [v0.5.1 fails during class loading](https://github.com/brightnucleus/duct-tape/issues/16).
+Check the resolved versions before deploying.
+
+Composer checks only one installation at a time. If another WordPress plugin
+loads its own copy of Doctrine Collections 3 first, PHP still cannot load
+`Locations`. Use compatible versions across plugins or isolate the bundled
+dependencies. Changing plugin load order is unreliable.
+
 ## Basic Usage
 
 The simplest way to use the `View` component is through its Facade: `BrightNucleus\Views`.
@@ -33,7 +47,7 @@ This Facade makes use of a basic `BaseView` View implementation as well as a bas
 
 ### Adding Locations
 
-You can add locations via the static `View::addLocation($location)` method. Each location needs to implement the `Location`. The `View` component comes with one location provider out of the box: `FilesystemLocation`.
+You can add locations via the static `Views::addLocation($location)` method. Each location needs to implement the `Location`. The `View` component comes with one location provider out of the box: `FilesystemLocation`.
 
 Here's how to add a set of folders as a new location:
 
@@ -41,7 +55,7 @@ Here's how to add a set of folders as a new location:
 <?php namespace View\Example;
 
 use View\Example\App;
-use BrightNucleus\View;
+use BrightNucleus\Views;
 use BrightNucleus\View\Location\FilesystemLocation;
 
 $folders = [
@@ -57,7 +71,10 @@ foreach ($folders as $folder) {
 
 ### Rendering A View
 
-To render a view, you pass a view identifier to the static `View::render($view, $context, $type)` method.
+Both `Views::render($view, $context, $type)` and the `View` interface's
+`render($context)` return the rendered string. The built-in PHP view also
+accepts `render($context, true)` to print the same string once and return it.
+Avoid wrapping that call in `echo`.
 
 The `$view` is a view identifier that would normally be a template file name, but can also be something else depending on your configured locations & engines.
 
@@ -97,7 +114,7 @@ To render a different template as a section from within the template currently b
 This does basically the same thing as an external `render()` call of a `View` object, with the following differences:
 
 * It reuses the parent's `ViewBuilder`, with the same rendering engine, and the same locations.
-* If you provide additional context, it is merged with the parent's context.
+* If you provide additional context, its string keys override the parent's keys for that section and its children. The parent keeps its own values.
 
 Here's an example of how this works:
 

@@ -2,6 +2,10 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## Unreleased
+### Fixed
+- Exclude Doctrine Collections 3 at installation. Its void return type conflicts with the boolean result of `Locations::add()`.
+
 ## [0.4.9] - 2019-06-10
 ### Fixed
 - Make sure file names are exact matches and disallow prefixed versions.
