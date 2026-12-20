@@ -3,14 +3,21 @@ name: Testing
 on:
   pull_request:
   push:
-    branches:
-      - main
-      - master
-  schedule:
-    - cron:  '17 1 * * *' # Run every day on a seemingly random time.
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   test:
-    uses: brightnucleus/.github/.github/workflows/reusable-testing.yml@main
+    uses: brightnucleus/.github/.github/workflows/reusable-testing-v2.yml@d499873243c9a18e4f7ce91eb5694a033e19e03f
     with:
-        minimum-php: '8.0'
+      minimum-php: '8.0'
+      minimum-tests: 60
+      coverage-php: '8.3'
+      extensions: gettext
+      test-tools: |
+        phpunit/phpunit:^9.6
+      # Config v0.5.1 fails on PHP 8.0. Remove after the fix in duct-tape#16 ships.
+      minimum-current-constraints: brightnucleus/config:0.5.0
