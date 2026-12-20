@@ -23,6 +23,8 @@ use BrightNucleus\View\Tests\TestCase;
  *
  * @package BrightNucleus\View
  * @author  Alain Schlesser <alain.schlesser@gmail.com>
+ *
+ * @uses \BrightNucleus\Views
  */
 class ViewTest extends TestCase
 {

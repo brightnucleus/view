@@ -22,6 +22,18 @@ use BrightNucleus\View\Tests\TestCase;
  *
  * @package BrightNucleus\View
  * @author  Alain Schlesser <alain.schlesser@gmail.com>
+ *
+ * @uses \BrightNucleus\View\Engine\BaseEngineFinder
+ * @uses \BrightNucleus\View\Engine\PHPEngine
+ * @uses \BrightNucleus\View\Location\FilesystemLocation
+ * @uses \BrightNucleus\View\Location\Locations
+ * @uses \BrightNucleus\View\Support\AbstractFinder
+ * @uses \BrightNucleus\View\Support\URIHelper
+ * @uses \BrightNucleus\View\ViewBuilder
+ * @uses \BrightNucleus\View\View\AbstractView
+ * @uses \BrightNucleus\View\View\BaseView
+ * @uses \BrightNucleus\View\View\BaseViewFinder
+ * @uses \BrightNucleus\Views
  */
 class ViewFacadeTest extends TestCase
 {
