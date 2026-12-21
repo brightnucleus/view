@@ -5,6 +5,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ## Unreleased
 ### Fixed
 - Exclude Doctrine Collections 3 at installation. Its void return type conflicts with the boolean result of `Locations::add()`.
+- Match file extensions exactly in multibyte paths without calling mb_strlen().
+- Preserve View exceptions when gettext is unavailable and honor application translators.
 
 ## [0.4.9] - 2019-06-10
 ### Fixed

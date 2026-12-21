@@ -12,6 +12,7 @@
 namespace BrightNucleus\View\Engine;
 
 use BrightNucleus\View\Exception\FailedToLoadView;
+use BrightNucleus\View\Support\Message;
 use BrightNucleus\View\Support\URIHelper;
 use Exception;
 
@@ -60,7 +61,7 @@ class PHPEngine extends AbstractEngine
         if (! is_readable($uri)) {
             throw new FailedToLoadView(
                 sprintf(
-                    _('The View URI "%1$s" is not accessible or readable.'),
+                    Message::gettext('The View URI "%1$s" is not accessible or readable.', __NAMESPACE__),
                     $uri
                 )
             );
@@ -83,7 +84,7 @@ class PHPEngine extends AbstractEngine
 
                 throw new FailedToLoadView(
                     sprintf(
-                        _('Could not load the View URI "%1$s". Reason: "%2$s".'),
+                        Message::gettext('Could not load the View URI "%1$s". Reason: "%2$s".', __NAMESPACE__),
                         $uri,
                         $exception->getMessage()
                     ),

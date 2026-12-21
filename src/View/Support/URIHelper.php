@@ -34,14 +34,7 @@ class URIHelper
      */
     public static function hasExtension(string $uri, string $extension): bool
     {
-        $extension       = '.' . ltrim($extension, '.');
-        $uriLength       = mb_strlen($uri);
-        $extensionLength = mb_strlen($extension);
-        if ($extensionLength > $uriLength) {
-            return false;
-        }
-
-        return substr_compare($uri, $extension, $uriLength - $extensionLength, $extensionLength) === 0;
+        return str_ends_with($uri, '.' . ltrim($extension, '.'));
     }
 
     /**

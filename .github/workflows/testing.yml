@@ -14,7 +14,7 @@ jobs:
     uses: brightnucleus/.github/.github/workflows/reusable-testing-v2.yml@d499873243c9a18e4f7ce91eb5694a033e19e03f
     with:
       minimum-php: '8.0'
-      minimum-tests: 60
+      minimum-tests: 64
       coverage-php: '8.3'
       extensions: gettext
       test-tools: |

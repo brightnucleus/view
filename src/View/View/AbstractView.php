@@ -17,6 +17,7 @@ use BrightNucleus\View\Exception\InvalidContextAddingBehavior;
 use BrightNucleus\View\View;
 use BrightNucleus\View\Engine\Engine;
 use BrightNucleus\View\ViewBuilder;
+use BrightNucleus\View\Support\Message;
 use BrightNucleus\Views;
 use Closure;
 
@@ -203,7 +204,10 @@ abstract class AbstractView implements View
             default:
                 throw new InvalidContextAddingBehavior(
                     sprintf(
-                        _('Invalid behavior "%s" for adding to the context of view "%s".'),
+                        Message::gettext(
+                            'Invalid behavior "%s" for adding to the context of view "%s".',
+                            __NAMESPACE__
+                        ),
                         $key,
                         $this->_uri_
                     )

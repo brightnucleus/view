@@ -201,7 +201,7 @@ abstract class AbstractFinder implements Finder
         if (! $findable instanceof Findable) {
             throw new FailedToInstantiateFindable(
                 sprintf(
-                    _('Could not instantiate Findable "%s".'),
+                    Message::gettext('Could not instantiate Findable "%s".', __NAMESPACE__),
                     serialize($findable)
                 )
             );

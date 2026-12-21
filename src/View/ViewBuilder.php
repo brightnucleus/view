@@ -21,6 +21,7 @@ use BrightNucleus\View\View\ViewFinder;
 use BrightNucleus\View\Exception\FailedToInstantiateView;
 use BrightNucleus\View\Location\Locations;
 use BrightNucleus\View\Location\Location;
+use BrightNucleus\View\Support\Message;
 
 /**
  * Class ViewBuilder.
@@ -307,7 +308,7 @@ class ViewBuilder
         if (! $type instanceof View) {
             throw new FailedToInstantiateView(
                 sprintf(
-                    _('Could not instantiate view "%s".'),
+                    Message::gettext('Could not instantiate view "%s".', __NAMESPACE__),
                     serialize($type)
                 )
             );
